@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ST</title>
+  <meta name="description" content="Góc chia sẻ linh tinh." />
+
+  <meta property="og:title" content="một tí chuyện..." />
+  <meta property="og:description" content="góc nhỏ nghe tôi kể chuyện" />
+  <meta property="og:image" content="https://sykoi82.github.io/media/Thumbnail.png" />
+  <meta property="og:url" content="https://sykoi82.github.io" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="./media/Logo.png" />
+
+  <!-- Preconnect & performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+  <link rel="dns-prefetch" href="https://api.imgbb.com" />
+
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js" />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js" />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js" />
+
+  <!-- Editorial Vietnamese typography -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" />
+
+  <!-- Theme init before paint to avoid flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "light") document.documentElement.classList.remove("dark");
+        else document.documentElement.classList.add("dark");
+      } catch (_) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="app">
+    <div style="display:flex;align-items:center;justify-content:center;min-height:100vh;color:var(--fg3);font-size:.88rem;letter-spacing:.02em;">
+      Đang tải câu chuyện…
+    </div>
+  </div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
