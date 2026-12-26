@@ -1517,7 +1517,7 @@ function renderAboutView() {
       <img src="${esc(PROFILE.avatar)}" alt="${esc(PROFILE.name)}" class="about-avatar"/>
       <div>
         <h1 class="about-name">${esc(PROFILE.name)}</h1>
-        <p class="about-tag">${esc(PROFILE.handle)} · một tí chuyện mỏng</p>
+        <p class="about-tag">${esc(PROFILE.handle)} · Dù có sương mù cũng phải bước tiếp</p>
       </div>
     </div>
 
