@@ -36,7 +36,7 @@ const PROFILE = {
   avatar: "./media/avatar.jpg",
   initials: "ST",
   bioParagraphs: [
-    "Học Viên của Học Viện Quân Y (K58), ngành bác sĩ đa khoa, Từng là học sinh của THPT Lương Sơn (nay là THPT Sơn Lương)","Hiện tại tôi đang sống và học tập tại Hà Đông - Hà Nội.",
+    "Học Viên của Học Viện Quân Y (K58), ngành bác sĩ đa khoa, từng là học sinh của THPT Lương Sơn (nay là THPT Sơn Lương).","Hiện tại tôi đang sống và học tập tại Hà Đông - Hà Nội.",
     "Bạn có thể để lại một vài lời nhắn đến tôi qua phần góp ý hoặc các phương thức khác như Zalo/email."
   ],
   interests: [
@@ -592,7 +592,7 @@ async function submitGuestbook() {
       toast("Lỗi: " + err.message, "error");
     }
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = "Gửi Góp ý"; }
+    if (btn) { btn.disabled = false; btn.textContent = "Gửi góp ý"; }
   }
 }
 
@@ -1501,7 +1501,7 @@ function renderGuestbookView() {
         placeholder="Chào Sỹ, hôm nay của bạn thế nào…"></textarea>
       <div class="comment-form-foot">
         <span class="comment-hint">Tối đa 600 ký tự · Hiển thị ngay</span>
-        <button type="button" id="gb-submit" class="btn btn-p btn-sm">Gửi Góp ý</button>
+        <button type="button" id="gb-submit" class="btn btn-p btn-sm">Gửi góp ý</button>
       </div>
     </div>
 
