@@ -36,8 +36,8 @@ const PROFILE = {
   avatar: "./media/avatar.jpg",
   initials: "ST",
   bioParagraphs: [
-    "Học Viên của Học Viện Quân Y, ngành bác sĩ đa khoa","Hiện tại tôi đang sống và học tập tại Hà Đông - Hà Nội. Từng là học sinh của THPT Lương Sơn,  bắt đầu học tại Học Viện Quân Y năm 2024",
-    "Bạn có thể để lại một vài lời nhắn đến tôi qua phần lưu bút hoặc các phương thức khác như Zalo/email."
+    "Học Viên của Học Viện Quân Y (K58), ngành bác sĩ đa khoa, Từng là học sinh của THPT Lương Sơn (nay là THPT Sơn Lương)","Hiện tại tôi đang sống và học tập tại Hà Đông - Hà Nội.",
+    "Bạn có thể để lại một vài lời nhắn đến tôi qua phần góp ý hoặc các phương thức khác như Zalo/email."
   ],
   interests: [
     { title: "Chụp ảnh", desc: "thỉnh thoảng chụp vài tấm ảnh phong cảnh giải ngán." },
@@ -48,9 +48,9 @@ const PROFILE = {
   email: "hiept6736@gmail.com",
   zaloQr: "./media/zalo-qr.png",
   bank: {
-    name: "Vietcombank",
-    account: "1031324778",
-    qrUrl: "https://img.vietqr.io/image/VCB-1031324778-compact.jpg?addInfo=Moi%20Sy%20Uong%20Cafe"
+    name: "MBBank",
+    account: "248808022006",
+    qrUrl: "https://img.vietqr.io/image/MB-248808022006-compact.jpg?addInfo=Moi%20Sy%20Uong%20Cafe"
   }
 };
 
@@ -582,17 +582,17 @@ async function submitGuestbook() {
       createdAt: serverTimestamp()
     });
     if (textEl) textEl.value = "";
-    toast("Đã ghi vào sổ lưu bút!", "success");
+    toast("Đã ghi vào Góp ý!", "success");
   } catch (err) {
     if (err?.code === "permission-denied") {
       guestbookRuleBlocked = true;
       updateGuestbookContainer();
-      toast("Firestore Rules chưa cho phép ghi vào sổ lưu bút.", "error");
+      toast("Firestore Rules chưa cho phép ghi vào Góp ý.", "error");
     } else {
       toast("Lỗi: " + err.message, "error");
     }
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = "Gửi lưu bút"; }
+    if (btn) { btn.disabled = false; btn.textContent = "Gửi Góp ý"; }
   }
 }
 
@@ -600,7 +600,7 @@ async function deleteGuestbookEntry(id) {
   if (!confirm("Xoá lời nhắn này?")) return;
   try {
     await deleteDoc(doc(db, "guestbook", id));
-    toast("Đã xoá lưu bút");
+    toast("Đã xoá Góp ý");
   } catch (err) {
     toast("Lỗi: " + err.message, "error");
   }
@@ -1065,7 +1065,7 @@ function renderSidebar() {
           <span class="nav-count">${savedPosts.size}</span>
         </button>
         <button type="button" class="sb-nav-btn ${view === "guestbook" ? "active" : ""}" data-nav="guestbook">
-          <span class="nav-left">${ICO.book} Lưu bút</span>
+          <span class="nav-left">${ICO.book} Góp ý</span>
         </button>
         <button type="button" class="sb-nav-btn ${view === "about" ? "active" : ""}" data-nav="about">
           <span class="nav-left">${ICO.user} Giới thiệu</span>
@@ -1136,7 +1136,7 @@ function renderMobileHeader() {
     <div class="mob-nav-strip">
       <button type="button" class="mob-nav-tab ${view === "home" || view === "post" ? "active" : ""}" data-nav="home">Trang chủ</button>
       <button type="button" class="mob-nav-tab ${view === "saved" ? "active" : ""}" data-nav="saved">Đã lưu (${savedPosts.size})</button>
-      <button type="button" class="mob-nav-tab ${view === "guestbook" ? "active" : ""}" data-nav="guestbook">Lưu bút</button>
+      <button type="button" class="mob-nav-tab ${view === "guestbook" ? "active" : ""}" data-nav="guestbook">Góp ý</button>
       <button type="button" class="mob-nav-tab ${view === "about" ? "active" : ""}" data-nav="about">Giới thiệu</button>
       <button type="button" class="mob-nav-tab" id="open-zalo-m">Zalo QR</button>
     </div>` : ""}
@@ -1452,17 +1452,17 @@ function renderPostView() {
 
 function renderGuestbookMarkup() {
   if (!guestbookLoaded) {
-    return `<div style="padding:20px 0;font-size:.84rem;color:var(--fg3)">Đang tải lưu bút…</div>`;
+    return `<div style="padding:20px 0;font-size:.84rem;color:var(--fg3)">Đang tải Góp ý…</div>`;
   }
   if (guestbookRuleBlocked) {
     return `
       <div class="rules-notice">
-        <strong>Chưa mở quyền sổ lưu bút trên Firestore.</strong><br/>
+        <strong>Chưa mở quyền Góp ý trên Firestore.</strong><br/>
         Thêm quyền đọc/tạo mới cho collection <code>guestbook</code> trong Firestore Rules để mọi người có thể để lại lời nhắn.
       </div>`;
   }
   if (!guestbookEntries.length) {
-    return `<div class="empty"><div class="empty-title">Chưa có lời nhắn nào</div><div class="empty-desc">Viết dòng đầu tiên vào sổ lưu bút của Sỹ nhé.</div></div>`;
+    return `<div class="empty"><div class="empty-title">Chưa có lời nhắn nào</div><div class="empty-desc">Viết dòng đầu tiên vào Góp ý của Sỹ nhé.</div></div>`;
   }
   return `
     <div class="comment-list">
@@ -1488,7 +1488,7 @@ function renderGuestbookView() {
   <div class="about-view">
     <div class="feed-header">
       <div>
-        <h1 class="feed-heading">Sổ lưu bút</h1>
+        <h1 class="feed-heading">Góp ý</h1>
         <p class="feed-sub">Hãy để lại cho tôi những gì bạn suy nghĩ, một vài góp ý hoặc những câu chuyện vui buồn mà bạn muốn nói với tôi.</p>
       </div>
     </div>
@@ -1501,7 +1501,7 @@ function renderGuestbookView() {
         placeholder="Chào Sỹ, hôm nay của bạn thế nào…"></textarea>
       <div class="comment-form-foot">
         <span class="comment-hint">Tối đa 600 ký tự · Hiển thị ngay</span>
-        <button type="button" id="gb-submit" class="btn btn-p btn-sm">Gửi lưu bút</button>
+        <button type="button" id="gb-submit" class="btn btn-p btn-sm">Gửi Góp ý</button>
       </div>
     </div>
 
@@ -1655,7 +1655,7 @@ function renderFooter() {
   <footer class="site-footer">
     <span>© 2026 ${esc(PROFILE.name)} · ST82</span>
     <div class="site-footer-links">
-      <button type="button" data-nav="guestbook">Lưu bút</button>
+      <button type="button" data-nav="guestbook">Góp ý</button>
       <button type="button" data-nav="about">Giới thiệu</button>
     </div>
   </footer>`;
